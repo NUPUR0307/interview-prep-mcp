@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interview-prep-mcp"
+version = "1.0.0"
+description = "An MCP-powered interview coach that personalizes preparation from a resume and job description."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Nupur More"}]
+dependencies = [
+  "mcp>=1.10,<2",
+  "openai>=2,<3",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+  "python-dotenv>=1,<2",
+  "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+interview-prep-server = "interview_prep.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

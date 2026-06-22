@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+.interview_prep/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
